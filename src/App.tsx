@@ -26,17 +26,17 @@ const LINKS = {
 }
 
 const services = [
-  'Manutencao de vidros blindados',
-  'Sistema de Protecao Evolution',
-  'Diagnostico de delaminacao e trincas',
-  'Ajustes, vedacao e acabamento tecnico',
+  'Manutenção de vidros blindados',
+  'Sistema de Proteção Evolution',
+  'Diagnóstico de delaminação e trincas',
+  'Ajustes, vedação e acabamento técnico',
 ]
 
 const process = [
-  'Voce envia fotos e dados do veiculo',
-  'A equipe avalia o melhor caminho tecnico',
-  'Recebe orientacao clara antes de autorizar',
-  'Execucao com acabamento e foco em seguranca',
+  'Você envia fotos e dados do veículo',
+  'A equipe avalia o melhor caminho técnico',
+  'Recebe orientação clara antes de autorizar',
+  'Execução com acabamento e foco em segurança',
 ]
 
 function App() {
@@ -53,7 +53,7 @@ function Header() {
         <span>TekGlass</span>
       </a>
       <nav>
-        <a href="/#servicos">Servicos</a>
+        <a href="/#servicos">Serviços</a>
         <a href="/sinistro">Sinistro</a>
         <a href={LINKS.instagram} target="_blank" rel="noreferrer">
           Instagram
@@ -77,10 +77,10 @@ function HomePage() {
             <ShieldCheck size={18} />
             Especialistas em blindados
           </div>
-          <h1>Manutencao de blindados com resposta rapida e padrao tecnico.</h1>
+          <h1>Manutenção de blindados com resposta rápida e padrão técnico.</h1>
           <p>
-            Atendimento para vidros blindados, ajustes, protecao e diagnostico com uma
-            equipe focada em preservar seguranca, acabamento e valor do veiculo.
+            Atendimento para vidros blindados, ajustes, proteção e diagnóstico com uma
+            equipe focada em preservar segurança, acabamento e valor do veículo.
           </p>
           <div className="hero-actions">
             <a className="primary-button" href={LINKS.whatsapp} target="_blank" rel="noreferrer">
@@ -93,17 +93,17 @@ function HomePage() {
             </a>
           </div>
           <div className="trust-row" aria-label="Diferenciais">
-            <span>Diagnostico tecnico</span>
+            <span>Diagnóstico técnico</span>
             <span>Atendimento direto</span>
             <span>Foco em blindados</span>
           </div>
         </div>
-        <div className="vehicle-panel" aria-label="Vidro blindado em manutencao">
+        <div className="vehicle-panel" aria-label="Vidro blindado em manutenção">
           <div className="glass-card">
             <img src={logo} alt="" />
             <div>
               <strong>Sistema Evolution</strong>
-              <span>Protecao e manutencao para blindados</span>
+              <span>Proteção e manutenção para blindados</span>
             </div>
           </div>
           <div className="windshield">
@@ -114,8 +114,8 @@ function HomePage() {
           <div className="metric-card">
             <Gauge size={20} />
             <div>
-              <strong>Checklist tecnico</strong>
-              <span>Analise antes da execucao</span>
+              <strong>Checklist técnico</strong>
+              <span>Análise antes da execução</span>
             </div>
           </div>
         </div>
@@ -127,15 +127,15 @@ function HomePage() {
           <h2>Pequenos sinais no blindado podem virar custo alto.</h2>
         </div>
         <p>
-          Ruido, infiltracao, vidro pesado, delaminacao, trinca ou falha de vedacao
-          precisam de avaliacao especializada. A TekGlass encurta o caminho entre o
-          problema e a decisao correta.
+          Ruído, infiltração, vidro pesado, delaminação, trinca ou falha de vedação
+          precisam de avaliação especializada. A TekGlass encurta o caminho entre o
+          problema e a decisão correta.
         </p>
       </section>
 
       <section className="content-section" id="servicos">
         <div className="section-heading">
-          <span className="section-kicker">Servicos</span>
+          <span className="section-kicker">Serviços</span>
           <h2>O que a TekGlass resolve</h2>
         </div>
         <div className="service-grid">
@@ -143,7 +143,7 @@ function HomePage() {
             <article className="service-card" key={service}>
               <CheckCircle2 size={22} />
               <h3>{service}</h3>
-              <p>Avaliacao objetiva, orientacao transparente e execucao alinhada ao perfil do veiculo.</p>
+              <p>Avaliação objetiva, orientação transparente e execução alinhada ao perfil do veículo.</p>
             </article>
           ))}
         </div>
@@ -151,11 +151,11 @@ function HomePage() {
 
       <section className="split-section">
         <div>
-          <span className="section-kicker">Metodo</span>
-          <h2>Atendimento direto para voce nao perder tempo.</h2>
+          <span className="section-kicker">Método</span>
+          <h2>Atendimento direto para você não perder tempo.</h2>
           <p>
-            O fluxo foi pensado para quem precisa decidir rapido sem abrir mao de
-            criterio tecnico.
+            O fluxo foi pensado para quem precisa decidir rápido sem abrir mão de
+            critério técnico.
           </p>
         </div>
         <ol className="steps">
@@ -178,8 +178,8 @@ function HomePage() {
 function ClaimPage() {
   const checklist = [
     'Fotos do dano no vidro ou blindagem',
-    'Modelo, ano e versao do veiculo',
-    'Nome da seguradora e numero do sinistro',
+    'Modelo, ano e versão do veículo',
+    'Nome da seguradora e número do sinistro',
     'Prazo desejado para vistoria ou reparo',
   ]
 
@@ -192,10 +192,10 @@ function ClaimPage() {
             <FileCheck2 size={18} />
             Sinistro de seguradora
           </div>
-          <h1>Teve sinistro em veiculo blindado? Fale com a TekGlass agora.</h1>
+          <h1>Teve sinistro em veículo blindado? Fale com a TekGlass agora.</h1>
           <p>
-            Pagina direta para quem veio do Google e precisa orientar o processo com
-            seguradora, avaliar dano em vidro blindado e acelerar o proximo passo.
+            Página direta para quem veio do Google e precisa orientar o processo com
+            seguradora, avaliar dano em vidro blindado e acelerar o próximo passo.
           </p>
           <div className="hero-actions">
             <a
@@ -216,7 +216,7 @@ function ClaimPage() {
         <aside className="claim-card">
           <Clock3 size={24} />
           <h2>Envie o caso em minutos</h2>
-          <p>Quanto melhor a informacao inicial, mais rapido o diagnostico.</p>
+          <p>Quanto melhor a informação inicial, mais rápido o diagnóstico.</p>
           <ul>
             {checklist.map((item) => (
               <li key={item}>
@@ -231,23 +231,23 @@ function ClaimPage() {
       <section className="claim-flow">
         <div className="section-heading">
           <span className="section-kicker">Para campanha</span>
-          <h2>Uma rota simples entre o sinistro e a solucao.</h2>
+          <h2>Uma rota simples entre o sinistro e a solução.</h2>
         </div>
         <div className="flow-grid">
           <article>
             <Car size={24} />
-            <h3>1. Identificacao do dano</h3>
-            <p>Recebemos fotos, dados do veiculo e contexto do ocorrido.</p>
+            <h3>1. Identificação do dano</h3>
+            <p>Recebemos fotos, dados do veículo e contexto do ocorrido.</p>
           </article>
           <article>
             <ShieldCheck size={24} />
-            <h3>2. Orientacao para seguradora</h3>
-            <p>Indicamos as informacoes que ajudam na analise do sinistro.</p>
+            <h3>2. Orientação para seguradora</h3>
+            <p>Indicamos as informações que ajudam na análise do sinistro.</p>
           </article>
           <article>
             <Wrench size={24} />
-            <h3>3. Execucao tecnica</h3>
-            <p>Depois da autorizacao, seguimos com reparo, troca ou ajuste indicado.</p>
+            <h3>3. Execução técnica</h3>
+            <p>Depois da autorização, seguimos com reparo, troca ou ajuste indicado.</p>
           </article>
         </div>
       </section>
@@ -259,7 +259,7 @@ function ClaimPage() {
           Clique no WhatsApp, envie as fotos e receba o direcionamento inicial da equipe.
         </p>
         <a className="primary-button" href={LINKS.whatsappSinistro} target="_blank" rel="noreferrer">
-          Comecar pelo WhatsApp
+          Começar pelo WhatsApp
           <ArrowRight size={18} />
         </a>
       </section>
@@ -273,10 +273,10 @@ function InstagramSection() {
     <section className="instagram-section" id="instagram">
       <div>
         <span className="section-kicker">Instagram</span>
-        <h2>Acompanhe servicos, resultados e o Evolution.</h2>
+        <h2>Acompanhe serviços, resultados e o Evolution.</h2>
         <p>
           O embed fica pronto para exibir o perfil oficial. Caso o Instagram bloqueie a
-          visualizacao no navegador, o botao abre o perfil direto.
+          visualização no navegador, o botão abre o perfil direto.
         </p>
         <a className="secondary-button" href={LINKS.instagram} target="_blank" rel="noreferrer">
           Abrir perfil
@@ -298,7 +298,7 @@ function FinalCta() {
   return (
     <section className="final-cta">
       <h2>Precisa avaliar um blindado agora?</h2>
-      <p>Envie uma mensagem com fotos do veiculo e receba orientacao inicial.</p>
+      <p>Envie uma mensagem com fotos do veículo e receba orientação inicial.</p>
       <a className="primary-button" href={LINKS.whatsapp} target="_blank" rel="noreferrer">
         Chamar no WhatsApp
         <MessageCircle size={18} />

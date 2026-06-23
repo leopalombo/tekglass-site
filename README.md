@@ -2,10 +2,10 @@
 
 Site comercial em React + Vite para a TekGlass.
 
-## Paginas
+## Páginas
 
-- `/` - landing institucional para manutencao de blindados.
-- `/sinistro` - pagina direta para campanha Google Ads de sinistro de seguradora.
+- `/` - landing institucional para manutenção de blindados.
+- `/sinistro` - página direta para campanha Google Ads de sinistro de seguradora.
 
 ## Desenvolvimento
 
@@ -14,13 +14,13 @@ npm install
 npm run dev
 ```
 
-## Validacao
+## Validação
 
 ```bash
 npm run lint
 npm run build
 ```
 
-## Links editaveis
+## Links editáveis
 
 Os links de WhatsApp, Instagram e destaque Evolution ficam no objeto `LINKS` em `src/App.tsx`.
