@@ -5,6 +5,8 @@ declare global {
   }
 }
 
+const GOOGLE_ANALYTICS_ID =
+  (import.meta.env.VITE_GOOGLE_ANALYTICS_ID as string | undefined) || 'G-WMLCSL5E1Z'
 const GOOGLE_ADS_ID = import.meta.env.VITE_GOOGLE_ADS_ID as string | undefined
 const WHATSAPP_CONVERSION_LABEL = import.meta.env
   .VITE_GOOGLE_ADS_WHATSAPP_CONVERSION_LABEL as string | undefined
@@ -15,7 +17,10 @@ function pushGtag(...args: unknown[]) {
 }
 
 export function installGoogleTag() {
-  if (!GOOGLE_ADS_ID || document.querySelector(`script[data-google-ads-id="${GOOGLE_ADS_ID}"]`)) {
+  const tagIds = [GOOGLE_ANALYTICS_ID, GOOGLE_ADS_ID].filter(Boolean) as string[]
+  const primaryTagId = tagIds[0]
+
+  if (!primaryTagId || document.querySelector(`script[data-google-tag-id="${primaryTagId}"]`)) {
     return
   }
 
@@ -24,12 +29,12 @@ export function installGoogleTag() {
 
   const script = document.createElement('script')
   script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GOOGLE_ADS_ID)}`
-  script.dataset.googleAdsId = GOOGLE_ADS_ID
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryTagId)}`
+  script.dataset.googleTagId = primaryTagId
   document.head.appendChild(script)
 
   window.gtag('js', new Date())
-  window.gtag('config', GOOGLE_ADS_ID)
+  tagIds.forEach((tagId) => window.gtag?.('config', tagId))
 }
 
 export function trackWhatsAppConversion(source: string) {
