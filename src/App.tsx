@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import logo from './assets/tekglass-logo.png'
 import './App.css'
+import { trackWhatsAppConversion } from './tracking'
 
 const LINKS = {
   whatsapp: 'https://wa.link/71b2x7',
@@ -59,7 +60,13 @@ function Header() {
           Instagram
         </a>
       </nav>
-      <a className="header-cta" href={LINKS.whatsapp} target="_blank" rel="noreferrer">
+      <a
+        className="header-cta"
+        href={LINKS.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => trackWhatsAppConversion('header')}
+      >
         <PhoneCall size={18} />
         Contato
       </a>
@@ -83,7 +90,13 @@ function HomePage() {
             equipe focada em preservar segurança, acabamento e valor do veículo.
           </p>
           <div className="hero-actions">
-            <a className="primary-button" href={LINKS.whatsapp} target="_blank" rel="noreferrer">
+            <a
+              className="primary-button"
+              href={LINKS.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackWhatsAppConversion('home_hero')}
+            >
               Falar com especialista
               <ArrowRight size={18} />
             </a>
@@ -203,6 +216,7 @@ function ClaimPage() {
               href={LINKS.whatsappSinistro}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackWhatsAppConversion('sinistro_hero')}
             >
               Abrir atendimento de sinistro
               <MessageCircle size={18} />
@@ -258,7 +272,13 @@ function ClaimPage() {
         <p>
           Clique no WhatsApp, envie as fotos e receba o direcionamento inicial da equipe.
         </p>
-        <a className="primary-button" href={LINKS.whatsappSinistro} target="_blank" rel="noreferrer">
+        <a
+          className="primary-button"
+          href={LINKS.whatsappSinistro}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => trackWhatsAppConversion('sinistro_final_cta')}
+        >
           Começar pelo WhatsApp
           <ArrowRight size={18} />
         </a>
@@ -299,7 +319,13 @@ function FinalCta() {
     <section className="final-cta">
       <h2>Precisa avaliar um blindado agora?</h2>
       <p>Envie uma mensagem com fotos do veículo e receba orientação inicial.</p>
-      <a className="primary-button" href={LINKS.whatsapp} target="_blank" rel="noreferrer">
+      <a
+        className="primary-button"
+        href={LINKS.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => trackWhatsAppConversion('home_final_cta')}
+      >
         Chamar no WhatsApp
         <MessageCircle size={18} />
       </a>
@@ -309,7 +335,14 @@ function FinalCta() {
 
 function FloatingWhatsApp({ href }: { href: string }) {
   return (
-    <a className="floating-whatsapp" href={href} target="_blank" rel="noreferrer" aria-label="WhatsApp">
+    <a
+      className="floating-whatsapp"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="WhatsApp"
+      onClick={() => trackWhatsAppConversion('floating_whatsapp')}
+    >
       <MessageCircle size={26} />
     </a>
   )
