@@ -20,18 +20,24 @@ export function installGoogleTag() {
   const tagIds = [GOOGLE_ANALYTICS_ID, GOOGLE_ADS_ID].filter(Boolean) as string[]
   const primaryTagId = tagIds[0]
 
-  if (!primaryTagId || document.querySelector(`script[data-google-tag-id="${primaryTagId}"]`)) {
+  if (!primaryTagId) {
     return
   }
 
   window.dataLayer = window.dataLayer || []
   window.gtag = window.gtag || pushGtag
 
-  const script = document.createElement('script')
-  script.async = true
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryTagId)}`
-  script.dataset.googleTagId = primaryTagId
-  document.head.appendChild(script)
+  const existingScript = document.querySelector(
+    `script[src*="googletagmanager.com/gtag/js?id=${primaryTagId}"]`,
+  )
+
+  if (!existingScript) {
+    const script = document.createElement('script')
+    script.async = true
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(primaryTagId)}`
+    script.dataset.googleTagId = primaryTagId
+    document.head.appendChild(script)
+  }
 
   window.gtag('js', new Date())
   tagIds.forEach((tagId) => window.gtag?.('config', tagId))
